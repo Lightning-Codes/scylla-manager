@@ -7,7 +7,6 @@ package scyllaclient_test
 import (
 	"bytes"
 	"context"
-	"crypto/tls"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -46,7 +45,7 @@ func TestRcloneLocaldirPrefixCollisionIntegration(t *testing.T) {
 	ctx := context.Background()
 
 	// We also need the scyllaclient for the list operation which passes fs directly.
-	config := scyllaclient.TestConfig(ManagedClusterHosts(), AgentAuthToken())
+	config := ManagedClusterAgentConfig(t, ManagedClusterHosts(), AgentAuthToken())
 	client, err := scyllaclient.NewClient(config, log.NewDevelopment())
 	if err != nil {
 		t.Fatal(err)
@@ -54,11 +53,8 @@ func TestRcloneLocaldirPrefixCollisionIntegration(t *testing.T) {
 
 	// Raw HTTP client for direct agent API calls that bypass the Go client's
 	// path splitting (which masks the vulnerability for some operations).
-	httpClient := &http.Client{
-		Transport: &http.Transport{
-			TLSClientConfig: &tls.Config{InsecureSkipVerify: true}, // nolint: gosec
-		},
-	}
+	// It reuses the fixture's verified Agent TLS transport.
+	httpClient := &http.Client{Transport: config.Transport}
 	agentBaseURL := fmt.Sprintf("https://%s/agent/rclone", net.JoinHostPort(testHost, "10001"))
 	authToken := AgentAuthToken()
 

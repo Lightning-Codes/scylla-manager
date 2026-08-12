@@ -345,7 +345,7 @@ func listBucketFiles(t *testing.T, ctx context.Context, client *scyllaclient.Cli
 func newTestWorker(t *testing.T, hosts []string) (*worker, *testutils.HackableRoundTripper) {
 	t.Helper()
 	hrt := testutils.NewHackableRoundTripper(scyllaclient.DefaultTransport())
-	cfg := scyllaclient.TestConfig(hosts, testutils.AgentAuthToken())
+	cfg := testutils.ManagedClusterAgentConfig(t, hosts, testutils.AgentAuthToken())
 	cfg.Transport = hrt
 	sc, err := scyllaclient.NewClient(cfg, log.NopLogger)
 	if err != nil {

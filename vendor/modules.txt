@@ -686,11 +686,11 @@ github.com/scylladb/gocqlx/v2/table
 # github.com/scylladb/scylla-manager/backupspec v1.0.3-0.20260407094300-c4d92171ff7c
 ## explicit; go 1.23.2
 github.com/scylladb/scylla-manager/backupspec
-# github.com/scylladb/scylla-manager/v3/pkg/managerclient v0.0.0-20260813082001-6ba95e37a249
+# github.com/scylladb/scylla-manager/v3/pkg/managerclient v0.0.0-20260813082001-6ba95e37a249 => ./v3/pkg/managerclient
 ## explicit; go 1.26.3
 github.com/scylladb/scylla-manager/v3/pkg/managerclient
 github.com/scylladb/scylla-manager/v3/pkg/managerclient/table
-# github.com/scylladb/scylla-manager/v3/pkg/util v0.0.0-20260813082001-6ba95e37a249
+# github.com/scylladb/scylla-manager/v3/pkg/util v0.0.0-20260813082001-6ba95e37a249 => ./v3/pkg/util
 ## explicit; go 1.26.3
 github.com/scylladb/scylla-manager/v3/pkg/util
 github.com/scylladb/scylla-manager/v3/pkg/util/certutil
@@ -723,7 +723,7 @@ github.com/scylladb/scylla-manager/v3/pkg/util/timeutc
 github.com/scylladb/scylla-manager/v3/pkg/util/uuid
 github.com/scylladb/scylla-manager/v3/pkg/util/version
 github.com/scylladb/scylla-manager/v3/pkg/util/workerpool
-# github.com/scylladb/scylla-manager/v3/swagger v0.0.0-20260813082001-6ba95e37a249
+# github.com/scylladb/scylla-manager/v3/swagger v0.0.0-20260813082001-6ba95e37a249 => ./v3/swagger
 ## explicit; go 1.26.3
 github.com/scylladb/scylla-manager/v3/swagger/gen/agent/client
 github.com/scylladb/scylla-manager/v3/swagger/gen/agent/client/operations
@@ -1215,4 +1215,7 @@ gopkg.in/yaml.v2
 gopkg.in/yaml.v3
 # github.com/gocql/gocql => github.com/scylladb/gocql v1.18.3
 # github.com/rclone/rclone => github.com/scylladb/rclone v1.54.0-patched-2
+# github.com/scylladb/scylla-manager/v3/pkg/managerclient => ./v3/pkg/managerclient
+# github.com/scylladb/scylla-manager/v3/pkg/util => ./v3/pkg/util
+# github.com/scylladb/scylla-manager/v3/swagger => ./v3/swagger
 # google.golang.org/api => github.com/scylladb/google-api-go-client v0.277.0-patched
