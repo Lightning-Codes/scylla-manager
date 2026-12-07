@@ -1,7 +1,8 @@
 # syntax=docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32
 
-# Multi-architecture build input pinned to the manifest list for Go 1.25.12.
-FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.25-bookworm@sha256:6359592445455f2dbe2412bed411336035bc019a50017720d77454ffdd6d0f82 AS build
+# Multi-architecture build input pinned to the manifest list for Go 1.26.11.
+# go.mod requires Go 1.26.3 or newer and the image sets GOTOOLCHAIN=local.
+FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.26-bookworm@sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52 AS build
 
 ARG TARGETOS
 ARG TARGETARCH

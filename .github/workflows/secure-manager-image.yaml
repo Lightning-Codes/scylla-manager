@@ -79,7 +79,9 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
         with:
-          go-version-file: .go-version
+          # Test with the Go release of the digest-pinned builder in
+          # dist/docker/scylla-manager-secure.dockerfile.
+          go-version: '1.26.11'
           cache: true
       - name: Run focused security tests
         run: |
@@ -126,7 +128,9 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
         with:
-          go-version-file: .go-version
+          # Test with the Go release of the digest-pinned builder in
+          # dist/docker/scylla-manager-secure.dockerfile.
+          go-version: '1.26.11'
           cache: true
       - name: Start pinned Scylla metadata store
         run: |
@@ -148,7 +152,7 @@ jobs:
       - name: Run greenfield store guard tests
         run: |
           go test -count=1 -race -tags integration -mod=vendor ./pkg/cmd/scylla-manager \
-            -run '^(TestPrepareGreenfieldStoreSession(TrulyEmptyBootstrap|RejectsReusedKeyspace|RejectsSchemaObjectOnlyKeyspace|MarkerTableOnlyCrashState|CrashRestartFromMigratingMarker|FinalizedSecureRestart|ConcurrentPrepare)|TestFinalizeGreenfieldStoreSessionRejectsInvalidPhase|TestInitializeManagerDatabase(RecoversDDLBeforeProgressCrash|RecoversResetCrashStates|NeverResetsReadyStore))$' \
+            -run '^(TestPrepareGreenfieldStoreSession(TrulyEmptyBootstrap|RejectsReusedKeyspace|RejectsSchemaObjectOnlyKeyspace|MarkerTableOnlyCrashState|CrashRestartFromMigratingMarker|FinalizedSecureRestart|ConcurrentPrepare)|TestFinalizeGreenfieldStoreSessionRejectsInvalidPhase|TestInitializeManagerDatabase(RecoversDDLBeforeProgressCrash|RecoversResetCrashStates|NeverResetsReadyStore|MigratesReadyV391StoreForward))$' \
             -cluster=127.0.0.1 -gocql.timeout=30s
       - name: Run idempotent v3.9.1 schema replay tests
         run: |

@@ -1,6 +1,6 @@
 # Secure transport contract
 
-This branch is based on Scylla Manager v3.9.1 and keeps the upstream
+This branch is based on Scylla Manager v3.12.1 and keeps the upstream
 `github.com/scylladb/scylla-manager/v3` import paths.
 
 ## Cluster registration
