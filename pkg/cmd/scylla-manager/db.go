@@ -101,7 +101,7 @@ func initializeManagerDatabase(ctx context.Context, c config.Config, logger log.
 		return err
 	}
 	if marker.Phase == greenfieldBootstrapReady {
-		return nil
+		return migrateReadyStoreForward(ctx, c, logger)
 	}
 	if !marker.Claimed {
 		logger.Info(ctx, "Discarding incomplete owned metadata schema", "keyspace", c.Database.Keyspace, "phase", marker.Phase)
@@ -123,6 +123,22 @@ func initializeManagerDatabase(ctx context.Context, c config.Config, logger log.
 	}
 	if err := finalizeGreenfieldStore(ctx, c, logger); err != nil {
 		return err
+	}
+	logger.Info(ctx, "Schema up to date", "keyspace", c.Database.Keyspace)
+	return nil
+}
+
+// migrateReadyStoreForward applies migrations added by a newer Manager release
+// to a store this secure build already bootstrapped and finalized. The
+// greenfield marker proves ownership, so the store is never reset here.
+// gocqlx refuses to continue unless every recorded migration matches an
+// embedded file by name, order, and checksum. It then applies only the pending
+// files in lexical order. A failure fails closed and leaves the store for
+// operator repair. This path does not discard or replay owned state.
+func migrateReadyStoreForward(ctx context.Context, c config.Config, logger log.Logger) error {
+	logger.Info(ctx, "Migrating owned metadata schema forward", "keyspace", c.Database.Keyspace)
+	if err := migrateSchema(ctx, c, logger); err != nil {
+		return errors.Wrap(err, "migrate owned metadata store forward")
 	}
 	logger.Info(ctx, "Schema up to date", "keyspace", c.Database.Keyspace)
 	return nil

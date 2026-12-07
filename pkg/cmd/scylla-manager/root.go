@@ -114,7 +114,8 @@ var rootCmd = &cobra.Command{
 		// This secure branch is greenfield-only. A first start claims a truly
 		// empty keyspace before migration. A prior owned-but-incomplete attempt
 		// is discarded and replayed from an empty keyspace because historical
-		// migrations are not statement-level crash-idempotent.
+		// migrations are not statement-level crash-idempotent. A finalized
+		// owned store is never reset; it is migrated forward in place.
 		if err := initializeManagerDatabase(ctx, c, logger); err != nil {
 			return errors.Wrapf(err, "db init")
 		}

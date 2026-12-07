@@ -94,7 +94,15 @@ never resumed in place: under the enforced single-starter deployment contract,
 Manager serially marks it `resetting`, verifies it is not `ready`, drops and
 recreates only that configured metadata keyspace, then replays from empty. A
 crash before drop, after drop, or after recreate converges on the same clean
-retry. A `ready` store is never reset. A nonempty keyspace with a missing,
+retry. A `ready` store is never reset. When a newer build embeds migrations
+that a `ready` store has not applied, startup applies them in place. gocqlx
+first verifies the recorded migration history by file name, order, and
+checksum, then applies only the pending files. Upstream migrations are not
+statement-level crash-idempotent, so a failed forward migration stops startup
+and needs operator repair; Manager never resets or replays the store. Forward
+migration is one-way: an older build is not guaranteed to read the migrated
+store. A unit test freezes the v3.9.1 secure migration history as a required
+prefix of the embedded files. A nonempty keyspace with a missing,
 incompatible, or malformed marker remains fail-closed. It has no legacy
 migration, hydration, fallback, or mixed-version coexistence path. Deploy it
 against a new, externally attested metadata store only.
