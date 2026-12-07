@@ -61,6 +61,7 @@ DeleteClusterClusterIDParams contains all the parameters to send to the API endp
 for the delete cluster cluster ID operation typically these are written to a http.Request
 */
 type DeleteClusterClusterIDParams struct {
+
 	/*AlternatorCa*/
 	AlternatorCa *bool
 	/*AlternatorCreds*/

@@ -75,7 +75,7 @@ func (m *MockClusterService) CheckSSLUserCert(arg0 uuid.UUID) (bool, error) {
 	return ret0, ret1
 }
 
-// CheckSSLUserCert indicates an expected call.
+// CheckSSLUserCert indicates an expected call of CheckSSLUserCert.
 func (mr *MockClusterServiceMockRecorder) CheckSSLUserCert(arg0 interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CheckSSLUserCert", reflect.TypeOf((*MockClusterService)(nil).CheckSSLUserCert), arg0)
@@ -90,7 +90,7 @@ func (m *MockClusterService) CheckTLSTrust(arg0 uuid.UUID, arg1 string) (bool, e
 	return ret0, ret1
 }
 
-// CheckTLSTrust indicates an expected call.
+// CheckTLSTrust indicates an expected call of CheckTLSTrust.
 func (mr *MockClusterServiceMockRecorder) CheckTLSTrust(arg0, arg1 interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CheckTLSTrust", reflect.TypeOf((*MockClusterService)(nil).CheckTLSTrust), arg0, arg1)
@@ -146,7 +146,7 @@ func (m *MockClusterService) DeleteConnectionSecrets(arg0 context.Context, arg1 
 	return ret0
 }
 
-// DeleteConnectionSecrets indicates an expected call.
+// DeleteConnectionSecrets indicates an expected call of DeleteConnectionSecrets.
 func (mr *MockClusterServiceMockRecorder) DeleteConnectionSecrets(arg0, arg1, arg2 interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteConnectionSecrets", reflect.TypeOf((*MockClusterService)(nil).DeleteConnectionSecrets), arg0, arg1, arg2)
@@ -174,7 +174,7 @@ func (m *MockClusterService) DeleteTLSTrust(arg0 context.Context, arg1 uuid.UUID
 	return ret0
 }
 
-// DeleteTLSTrust indicates an expected call.
+// DeleteTLSTrust indicates an expected call of DeleteTLSTrust.
 func (mr *MockClusterServiceMockRecorder) DeleteTLSTrust(arg0, arg1, arg2 interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteTLSTrust", reflect.TypeOf((*MockClusterService)(nil).DeleteTLSTrust), arg0, arg1, arg2)
